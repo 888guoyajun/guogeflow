@@ -3,7 +3,8 @@ name: guogeflow
 version: 0.1.0
 description: 医疗内容自动化开源助手。一个自然语言入口，串起公开情报、选题、图文视频生产、合规硬查门禁、转化闭环复盘。强调合规硬查优先与到诊转化飞轮，专科可插拔。
 type: skill
-author: 郭哥AI (Guo Yajun)
+author: 郭亚军（郭哥AI）
+homepage: https://guogeai.com
 license: MIT
 tags: [医疗内容, 新媒体, 合规门禁, 转化闭环, 开源]
 ---

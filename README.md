@@ -56,7 +56,14 @@ python3 scripts/guogeflow.py package --output dist/guogeflow.skill
 
 ## License
 
-MIT。使用者接入的第三方 API、模型、公开平台内容分别受其自身条款约束。
+MIT License，版权归 **郭亚军（郭哥AI）** 所有。使用者接入的第三方 API、模型、公开平台内容分别受其自身条款约束。
+
+## 关于作者
+
+- **作者**：郭亚军（品牌「郭哥AI·」），民营医疗新媒体运营负责人、AI 工程化实践者。
+- **项目主页 / 作者主页**：https://guogeai.com
+- **开源协议**：MIT —— 可自由使用、修改、分发，须保留版权声明与许可声明。
+- **品牌**：GuogeFlow 是「郭哥AI·」开源工具矩阵的一员，对标 OpenMedFlow 的差异化实现（合规硬查 + 到诊转化飞轮 + 专科可插拔）。
 
 ## 参与共建
 
