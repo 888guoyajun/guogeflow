@@ -1,0 +1,35 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "title": "ConversionData",
+  "description": "转化飞轮输入数据（脱敏聚合计数，不含任何个体信息）",
+  "type": "object",
+  "required": ["leads", "consultations", "appointments", "revisits"],
+  "properties": {
+    "leads": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "线索总量"
+    },
+    "consultations": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "咨询总量"
+    },
+    "appointments": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "到诊总量"
+    },
+    "revisits": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "复诊总量"
+    },
+    "period": {
+      "type": "string",
+      "description": "统计周期，如 2026-09",
+      "examples": ["2026-09"]
+    }
+  },
+  "additionalProperties": false
+}
