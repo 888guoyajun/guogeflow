@@ -41,7 +41,7 @@ git clone https://github.com/888guoyajun/guogeflow.git ~/.workbuddy/skills/guoge
 
 ## 郭哥 AI 工作台竞品库
 
-竞品库页面集成包位于 [`integrations/guoge-workbench/competitor-library/`](integrations/guoge-workbench/competitor-library/)。它连接低粉爆款账号快照，支持手动新增、标签编辑、账号删除、批量检查、更新记录和爆款发现。专题分类包含医生 IP、患者号、患者案例、郭哥 AI 数字人、医疗短剧、医疗科普、治疗记录、医美咨询、门店活动、AI 获客和 AI 工具与工作流。静态线上版本由 `.github/workflows/pages.yml` 部署，入口是 `https://888guoyajun.github.io/guogeflow/competitors/`。跨设备同步通过 GitHub Contents API 写入 `data/competitor-state.json`，需要在页面中配置 Fine-grained Token。
+竞品库页面集成包位于 [`integrations/guoge-workbench/competitor-library/`](integrations/guoge-workbench/competitor-library/)。它连接低粉爆款账号快照，支持手动新增、标签编辑、账号删除、批量检查、更新记录和爆款发现。专题分类包含医生 IP、患者号、患者案例、郭哥 AI 数字人、医疗短剧、医疗科普、治疗记录、医美咨询、门店活动、AI 获客和 AI 工具与工作流。账号详情中的每条作品可直接生成医生 IP 选题、患者故事改写或医疗短剧脚本草稿，并复制或下载为 TXT。静态线上版本由 `.github/workflows/pages.yml` 部署，入口是 `https://888guoyajun.github.io/guogeflow/competitors/`。跨设备同步通过 GitHub Contents API 写入 `data/competitor-state.json`，需要在页面中配置 Fine-grained Token。
 
 ## 私有数据
 
