@@ -24,9 +24,9 @@ DRAMA_WORDS = ('医疗短剧', '医学短剧', '医生短剧', '医院短剧', '
 DIGITAL_HUMAN_WORDS = ('数字人', 'AI数字人', '数字员工', '数字分身', '虚拟人', '虚拟主播', '数字主播', 'AI口播', '口播数字人', 'AI视频人', 'AI主播')
 AI_ACQUISITION_WORDS = ('AI获客', 'AI获客视频', '数字获客', '获客系统', '私域引流', 'GEO')
 AI_WORKFLOW_WORDS = ('AI工作流', 'AI 工作流', '工作流', '智能体', 'Agent', '提示词', '豆包', 'Claude', 'GPT', 'ChatGPT', '即梦', 'AI工具', 'FDE')
-AESTHETIC_WORDS = ('医美', '美容院', '整形', '面诊', '玻尿酸', '填充')
+AESTHETIC_WORDS = ('医美', '美容院', '整形', '玻尿酸', '填充', '热玛吉', '光子嫩肤')
 EDUCATION_WORDS = ('科普', '知识', '检查', '误区', '提醒', '解释', '指南')
-STORE_WORDS = ('门店', '开业', '活动', '探店', '到店', '店里', '同城')
+STORE_WORDS = ('门店', '开业', '探店', '到店', '店里', '实体店', '店铺', '商家', '团购')
 
 def text_of(row: dict[str, Any]) -> str:
     return ' '.join(str(row.get(k) or '') for k in ('title', 'author', 'cat', 'tags', 'source'))
@@ -54,7 +54,7 @@ def topic_tags(works: list[dict[str, Any]]) -> list[str]:
     content = ' '.join(content_of(x) for x in works)
     authors = ' '.join(str(x.get('author') or '') for x in works)
     medical = has_any(text, MEDICAL_WORDS)
-    patient = has_any(content, PATIENT_WORDS) or (has_any(content, PATIENT_PRONOUNS) and has_any(content, TREATMENT_WORDS))
+    patient = medical and (has_any(content, PATIENT_WORDS) or (has_any(content, PATIENT_PRONOUNS) and has_any(content, TREATMENT_WORDS)))
     doctor = has_any(authors, DOCTOR_WORDS) or (has_any(content, DOCTOR_CONTENT_WORDS) and not patient)
     tags = []
     if doctor: tags.append('医生 IP')
