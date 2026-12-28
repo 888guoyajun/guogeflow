@@ -39,6 +39,10 @@ git clone https://github.com/888guoyajun/guogeflow.git ~/.workbuddy/skills/guoge
 - **合规门禁（核心）**：发布前硬性检查，命中敏感词 / 疗效承诺则只留内部草稿。
 - **转化复盘**：区分内容指标、业务指标，识别 线索→咨询→到诊→复诊 的瓶颈。
 
+## 郭哥 AI 工作台竞品库
+
+竞品库页面集成包位于 [`integrations/guoge-workbench/competitor-library/`](integrations/guoge-workbench/competitor-library/)。它连接低粉爆款账号快照，支持手动新增账号、标签编辑、标记已检查、更新记录和爆款发现。
+
 ## 私有数据
 
 机构配置、运行状态和回流结果默认保存在 `~/.guogeflow/<机构代号>/`（可用 `GUOGEFLOW_HOME` 改变位置）。公开 Skill 包**不包含机构资料、患者数据或 Key**。
