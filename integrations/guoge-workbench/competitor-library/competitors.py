@@ -14,11 +14,28 @@ ASSETS = {
     '/competitors/ui.css': ('ui.css', 'text/css;charset=utf-8'),
 }
 CITY_WORDS = ('西安', '陕西', '咸阳', '渭南', '澄城', '白水', '宝鸡', '延安', '榆林')
-MEDICAL_WORDS = ('医生', '医院', '医疗', '医美', '皮肤', '白癜风', '健康', '门诊', '咨询师')
+MEDICAL_WORDS = ('医生', '医院', '医疗', '医美', '皮肤', '白癜风', '白斑', '健康', '门诊', '治疗', '复色', '照光')
+DOCTOR_WORDS = ('医生', '主任', '院长', '博士', '专家', '医师', '教授', '大夫', '皮肤科', '医美咨询师')
+DOCTOR_CONTENT_WORDS = ('医生说', '医生教', '医生提醒', '医生科普', '医生告诉', '专家说', '专家解读', '主任说', '主任提醒', '医学科普', '专业知识科普')
+PATIENT_WORDS = ('患者的真实记录', '白癜风患者', '白斑患者', '白友', '治疗日常', '治疗记录', '复色', '抗白', '照光', '确诊', '复查', '白斑日记', '前后对比', '刚患', '陪孩子', '带孩子', '宝妈', '我的白斑', '我白癜风')
+PATIENT_PRONOUNS = ('我', '我的', '本人', '孩子', '妈妈', '家人')
+TREATMENT_WORDS = ('白癜风', '白斑', '治疗', '调理', '照光', '复色', '复查', '皮损', '忌口', '抗白')
+DRAMA_WORDS = ('医疗短剧', '医学短剧', '医生短剧', '医院短剧', '健康短剧', '医美短剧', '情景剧', '小剧场', '剧情演绎', '角色扮演', '短剧')
+DIGITAL_HUMAN_WORDS = ('数字人', 'AI数字人', '数字员工', '数字分身', '虚拟人', '虚拟主播', '数字主播', 'AI口播', '口播数字人', 'AI视频人', 'AI主播')
+AI_ACQUISITION_WORDS = ('AI获客', 'AI获客视频', '数字获客', '获客系统', '私域引流', 'GEO')
+AI_WORKFLOW_WORDS = ('AI工作流', 'AI 工作流', '工作流', '智能体', 'Agent', '提示词', '豆包', 'Claude', 'GPT', 'ChatGPT', '即梦', 'AI工具', 'FDE')
+AESTHETIC_WORDS = ('医美', '美容院', '整形', '面诊', '玻尿酸', '填充')
+EDUCATION_WORDS = ('科普', '知识', '检查', '误区', '提醒', '解释', '指南')
 STORE_WORDS = ('门店', '开业', '活动', '探店', '到店', '店里', '同城')
 
 def text_of(row: dict[str, Any]) -> str:
     return ' '.join(str(row.get(k) or '') for k in ('title', 'author', 'cat', 'tags', 'source'))
+
+def content_of(row: dict[str, Any]) -> str:
+    return ' '.join(str(row.get(k) or '') for k in ('title', 'cat', 'tags', 'source'))
+
+def has_any(text: str, words: tuple[str, ...]) -> bool:
+    return any(word.lower() in text.lower() for word in words)
 
 def work_missing(row: dict[str, Any]) -> list[str]:
     missing = []
@@ -34,9 +51,22 @@ def classify_account(works: list[dict[str, Any]]) -> list[str]:
 
 def topic_tags(works: list[dict[str, Any]]) -> list[str]:
     text = ' '.join(text_of(x) for x in works)
+    content = ' '.join(content_of(x) for x in works)
+    authors = ' '.join(str(x.get('author') or '') for x in works)
+    medical = has_any(text, MEDICAL_WORDS)
+    patient = has_any(content, PATIENT_WORDS) or (has_any(content, PATIENT_PRONOUNS) and has_any(content, TREATMENT_WORDS))
+    doctor = has_any(authors, DOCTOR_WORDS) or (has_any(content, DOCTOR_CONTENT_WORDS) and not patient)
     tags = []
-    if any(word in text for word in MEDICAL_WORDS): tags.append('医生 IP')
-    if any(word in text for word in STORE_WORDS): tags.append('门店活动')
+    if doctor: tags.append('医生 IP')
+    if patient: tags.append('患者案例' if doctor else '患者号')
+    if medical and has_any(text, DRAMA_WORDS): tags.append('医疗短剧')
+    if medical and has_any(text, AESTHETIC_WORDS): tags.append('医美咨询')
+    if medical and has_any(text, EDUCATION_WORDS): tags.append('医疗科普')
+    if medical and patient: tags.append('治疗记录')
+    if has_any(text, DIGITAL_HUMAN_WORDS): tags.append('郭哥 AI 数字人')
+    if has_any(text, AI_ACQUISITION_WORDS): tags.append('AI获客')
+    if has_any(text, AI_WORKFLOW_WORDS): tags.append('AI工具与工作流')
+    if has_any(text, STORE_WORDS): tags.append('门店活动')
     return tags or ['待分类']
 
 def iso_max(values: list[str]) -> str:
